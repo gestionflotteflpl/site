@@ -307,5 +307,11 @@
   },
   "schoolVersion": 4,
   "distributionList": [],
-  "distributionVersion": 0
+  "distributionVersion": 0,
+  "tabLabels": {
+    "PS": "Groupe 1",
+    "WS": "Groupe 2",
+    "Divers": "Groupe 3"
+  },
+  "tabLabelsVersion": 1
 }
