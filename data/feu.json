@@ -80,6 +80,33 @@
       "updatedAt": "2026-12-08T13:17:32.937Z",
       "updatedBy": "utilisateur",
       "deleted": false
+    },
+    {
+      "id": "baseveh-v1-04-remorque-tuyaux-ps",
+      "nom": "Remorque à Tuyaux PS",
+      "immat": "M+231192",
+      "actif": true,
+      "onglet": "PS",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 4,
+      "categorieOrigine": "PS",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:17:34.375Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
