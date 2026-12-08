@@ -1,7 +1,13 @@
 {
   "records": [],
-  "schoolState": null,
-  "schoolVersion": 0,
+  "schoolState": {
+    "current": "1/26",
+    "schools": [
+      "1/26"
+    ],
+    "deletedSchools": []
+  },
+  "schoolVersion": 1,
   "distributionList": [],
   "distributionVersion": 0
 }
