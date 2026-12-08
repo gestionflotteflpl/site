@@ -1,5 +1,33 @@
 {
-  "records": [],
+  "records": [
+    {
+      "id": "baseveh-v1-01-panther-02",
+      "nom": "Panther 02",
+      "immat": "M+36702",
+      "actif": true,
+      "onglet": "PS",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 1,
+      "categorieOrigine": "PS",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:18:03.416Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
+    }
+  ],
   "schoolState": {
     "current": "1/26",
     "schools": [
