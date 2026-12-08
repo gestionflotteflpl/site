@@ -242,6 +242,33 @@
       "updatedAt": "2026-12-08T13:17:47.032Z",
       "updatedBy": "utilisateur",
       "deleted": false
+    },
+    {
+      "id": "baseveh-v1-10-k-rcher",
+      "nom": "Kärcher",
+      "immat": "",
+      "actif": true,
+      "onglet": "Divers",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 10,
+      "categorieOrigine": "Divers",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:17:49.494Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
