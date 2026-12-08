@@ -491,6 +491,14 @@ function baseData(){
 }
 
 var data = null;
+// Les IDs d'onglet restent immuables pour préserver les véhicules et les filtres historiques.
+var TROUPE_TABS = [{id:"PS",label:"PS"},{id:"WS",label:"WS"},{id:"Divers",label:"Divers"}];
+var tabLabels = {PS:"PS",WS:"WS",Divers:"Divers"};
+var tabLabelsVersion = 0;
+function tabLabel(id){var item=TROUPE_TABS.find(function(tab){return tab.id===id;});return item?(tabLabels[id]||item.label):String(id||"");}
+function displayGroupLabel(id){return TROUPE_TABS.some(function(tab){return tab.id===id;})?tabLabel(id):String(id||"");}
+function normalizeTabLabels(labels){var result={};TROUPE_TABS.forEach(function(tab){var value=labels&&typeof labels[tab.id]==="string"?labels[tab.id].trim():"";result[tab.id]=value||tab.label;});return result;}
+function applyTabLabels(labels,version){tabLabels=normalizeTabLabels(labels);tabLabelsVersion=Number(version)||0;}
 // Aucune donnée applicative n'est lue depuis le stockage de cet appareil.
 data = baseData();
 function defaultOnglet(name){
@@ -793,7 +801,7 @@ function goLoan(){
   p.appendChild(mk("p",{text:"Suivi des véhicules prêtés et de leur emplacement. Les prêts restent rattachés à leur catégorie d’origine."}));
   var t=mk("table",{cls:"loan-list-table"}), h=mk("tr"); ["Véhicule","Catégorie","Emplacement","État","Action"].forEach(function(x){h.appendChild(mk("th",{text:x}));}); t.appendChild(h);
   data.forEach(function(v){var loan=activeLoan(v), tr=mk("tr",{cls:"loan-card detail-link"});
-    tr.appendChild(mk("td",{text:v.nom+(v.immat?" ("+v.immat+")":"")}));tr.appendChild(mk("td",{text:v.onglet+(v.actif===false?" / Inactif":"")}));
+    tr.appendChild(mk("td",{text:v.nom+(v.immat?" ("+v.immat+")":"")}));tr.appendChild(mk("td",{text:tabLabel(v.onglet)+(v.actif===false?" / Inactif":"")}));
     tr.appendChild(mk("td",{text:v.emplacement||"BI"}));tr.appendChild(mk("td",{},[loan?tag("En prêt","t-orange"):tag("Disponible","t-ok")]));
     var act=mk("td"); act.appendChild(btn(loan?"Annoncer le retour":"Annoncer un prêt","b sm",function(){drawLoanForm(v,loan);})); tr.appendChild(act);
     tr.addEventListener("click",function(ev){if(!ev.target.closest("button"))showDetail(v,loan||null,"véhicule");});t.appendChild(tr);
@@ -845,7 +853,7 @@ function showDetail(v,record,kind){
     if(issue.enCours){separator();phase("En cours");line("Annonceur",issue.enCoursPar);line("Date",fmt(issue.enCoursDate));line("Commentaire",issue.enCoursComment);}
     if(issue.clos){separator();phase("Clôturé");line("Annonceur",issue.cloPar);line("Date",fmt(issue.cloDate));line("Commentaire",issue.cloComment);}
   }
-  line("Véhicule",v.nom+(v.immat?" ("+v.immat+")":""));line("Catégorie",v.onglet+(v.actif===false?" / Inactif":""));
+  line("Véhicule",v.nom+(v.immat?" ("+v.immat+")":""));line("Catégorie",tabLabel(v.onglet)+(v.actif===false?" / Inactif":""));
   line("Emplacement",v.emplacement||"BI");
   var active=activeLoan(v);
   line("Statut",active?"En prêt":"Disponible");
@@ -977,10 +985,10 @@ function addIssueRow(table, v, x, type, mode, refresh){
   if (mode === "chef" && canEditSchool(x.ecole||schoolState.current)) tr.appendChild(deleteCell(function(){ deleteIssue(v,x,refresh); }));
   table.appendChild(tr);
 }
-function displayVehicleGroup(v){ return ["PS","WS","Divers"].indexOf(v.onglet)>=0 ? v.onglet : "Divers"; }
+function displayVehicleGroup(v){ return TROUPE_TABS.some(function(tab){return tab.id===v.onglet;}) ? v.onglet : "Divers"; }
 function vehicleOrder(a,b){ var ao=Number(a.ordre),bo=Number(b.ordre); if(!isFinite(ao))ao=0;if(!isFinite(bo))bo=0;return ao-bo; }
 function orderedVehicles(list){ return list.slice().sort(function(a,b){var d=vehicleOrder(a,b);return d||String(a.nom||"").localeCompare(String(b.nom||""));}); }
-function loanTabVehicles(){var rank={PS:0,WS:1,Divers:2};return data.filter(function(v){return activeLoan(v)!==null;}).sort(function(a,b){var d=(rank[displayVehicleGroup(a)]||0)-(rank[displayVehicleGroup(b)]||0);return d||vehicleOrder(a,b)||String(a.nom||"").localeCompare(String(b.nom||""));});}
+function loanTabVehicles(){var rank={};TROUPE_TABS.forEach(function(tab,index){rank[tab.id]=index;});return data.filter(function(v){return activeLoan(v)!==null;}).sort(function(a,b){var d=(rank[displayVehicleGroup(a)]||0)-(rank[displayVehicleGroup(b)]||0);return d||vehicleOrder(a,b)||String(a.nom||"").localeCompare(String(b.nom||""));});}
 function overviewVehicles(group,mode){ if(group==="En prêt")return loanTabVehicles(); return orderedVehicles(data.filter(function(v){
   if(mode==="chef"&&group==="Inactif")return v.actif===false&&!activeLoan(v);
   return v.onglet===group&&v.actif!==false&&!activeLoan(v);
@@ -1010,8 +1018,8 @@ function summaryBox(group, onlyActive){
   return box;
 }
 function groupTabs(active, clickFn, mode){
-  var groups = mode === "chef" ? ["PS","WS","Divers","Inactif","En prêt"] : ["PS","WS","Divers","En prêt"];
-  return mk("div",{cls:"tabs"},groups.map(function(g){return mk("button",{text:g,cls:"tab"+(active===g?" on":""),on:{click:function(){clickFn(g);}}});}));
+  var groups = TROUPE_TABS.map(function(tab){return tab.id;}).concat(mode === "chef" ? ["Inactif","En prêt"] : ["En prêt"]);
+  return mk("div",{cls:"tabs"},groups.map(function(g){return mk("button",{text:displayGroupLabel(g),cls:"tab"+(active===g?" on":""),on:{click:function(){clickFn(g);}}});}));
 }
 function overviewGrid(mode, refresh, group){
   var root=mk("div");
@@ -1020,7 +1028,7 @@ function overviewGrid(mode, refresh, group){
   if(group!=="Service de parc") root.appendChild(groupTabs(group,function(g){ if(mode==="chef") proGroup=g; else troupeGroup=g; refresh(); }, mode));
   if(group==="Service de parc"){
     var category=mode==="chef"?proServiceCategory:troupeServiceCategory;
-    root.appendChild(mk("div",{cls:"tabs"},["PS","WS","Divers","En prêt"].map(function(g){return mk("button",{text:g,cls:"tab"+(category===g?" on":""),on:{click:function(){if(mode==="chef")proServiceCategory=g;else troupeServiceCategory=g;refresh();}}});})));
+    root.appendChild(mk("div",{cls:"tabs"},TROUPE_TABS.map(function(tab){return tab.id;}).concat(["En prêt"]).map(function(g){return mk("button",{text:displayGroupLabel(g),cls:"tab"+(category===g?" on":""),on:{click:function(){if(mode==="chef")proServiceCategory=g;else troupeServiceCategory=g;refresh();}}});})));
     var vehicles=category==="En prêt"?loanTabVehicles():orderedVehicles(data.filter(function(v){return v.onglet===category&&v.actif!==false&&!activeLoan(v);}));
     if(!vehicles.length)root.appendChild(mk("p",{text:"Aucun véhicule dans cette catégorie."}));
     vehicles.forEach(function(v){
@@ -1089,10 +1097,10 @@ function goAnnounce(){
   if(!schoolState.current){p.appendChild(mk("div",{cls:"box",text:"Aucune école définie. Ouvrez le cockpit Professionnel pour démarrer une école."}));p.appendChild(btn("Définir l’école","b",goPro));return;}
   p.appendChild(summaryBox(null,true));
   p.appendChild(mk("p",{text:"Choisissez un véhicule pour faire une annonce :"}));
-  ["PS","WS","Divers","En prêt"].forEach(function(group){
+  TROUPE_TABS.map(function(tab){return tab.id;}).concat(["En prêt"]).forEach(function(group){
     var vehicles=overviewVehicles(group,"troupe");
     if(!vehicles.length)return;
-    p.appendChild(mk("h3",{text:group}));
+    p.appendChild(mk("h3",{text:displayGroupLabel(group)}));
     var ch=mk("div",{cls:"vchoix"});
     vehicles.forEach(function(v){ch.appendChild(mk("button",{cls:"vbtn",on:{click:function(){openForm(v.id);}}},[
       mk("b",{text:v.nom}),mk("small",{text:v.immat||""})
@@ -1389,7 +1397,7 @@ function drawProLoan(c){
   data.forEach(function(v){
     var loan=activeLoan(v), tr=mk("tr",{cls:"loan-card detail-link"});
     tr.appendChild(mk("td",{text:v.nom+(v.immat?" ("+v.immat+")":"")}));
-    tr.appendChild(mk("td",{text:v.onglet+(v.actif===false?" / Inactif":"")}));
+    tr.appendChild(mk("td",{text:tabLabel(v.onglet)+(v.actif===false?" / Inactif":"")}));
     tr.appendChild(mk("td",{text:v.emplacement||"BI"}));
     tr.appendChild(mk("td",{},[loan?tag("En prêt","t-orange"):tag("Disponible","t-ok")]));
     tr.appendChild(mk("td",{},[btn(loan?"Annoncer le retour":"Annoncer un prêt","b sm",function(){drawLoanForm(v,loan);})]));
@@ -1419,14 +1427,34 @@ function drawProLoan(c){
   c.appendChild(mk("div",{cls:"wrap"},[ht]));
 }
 
+function drawTabLabelSettings(host){
+  var box=mk("fieldset"),legend=mk("legend",{text:"Noms des onglets troupe"});box.appendChild(legend);
+  box.appendChild(mk("p",{cls:"tiny",text:"Renommez les trois onglets. Les véhicules et leurs identifiants restent inchangés."}));
+  var fields={};
+  TROUPE_TABS.forEach(function(tab){var label=mk("label",{text:"Nom affiché — "+tabLabel(tab.id)});var input=mk("input",{type:"text",value:tabLabel(tab.id),maxLength:40,ariaLabel:"Nom affiché pour l’onglet "+tabLabel(tab.id)});fields[tab.id]=input;box.appendChild(label);box.appendChild(input);});
+  var status=mk("small",{text:"Les noms sont enregistrés avec les données du parc actif."});box.appendChild(status);
+  box.appendChild(btn("Enregistrer","b g",function(){
+    var next={};TROUPE_TABS.forEach(function(tab){next[tab.id]=String(fields[tab.id].value||"").trim();});
+    if(TROUPE_TABS.some(function(tab){return !next[tab.id];})){status.textContent="Chaque onglet doit avoir un nom.";return;}
+    if(new Set(TROUPE_TABS.map(function(tab){return next[tab.id].toLocaleLowerCase("fr-FR");})).size!==TROUPE_TABS.length){status.textContent="Les trois noms doivent être distincts.";return;}
+    if(!syncReady){status.textContent="Synchronisation pas encore prête. Réessayez dans un instant.";return;}
+    var baseline=Object.assign({},tabLabels), version=tabLabelsVersion;
+    var saveLabels=function(base,baseVersion){syncCall("saveTabLabels",{baseVersion:baseVersion,baseLabels:base,labels:next}).then(syncCheck).then(function(o){applyTabLabels(o.labels,o.version);status.textContent="Noms enregistrés et synchronisés.";goPro();}).catch(function(e){
+      if(e.payload&&e.payload.conflict&&e.payload.labels){applyTabLabels(e.payload.labels,e.payload.version);TROUPE_TABS.forEach(function(tab){fields[tab.id].value=next[tab.id];});status.textContent="Un autre appareil a renommé les onglets. Vérifiez les noms puis cliquez à nouveau sur Enregistrer pour confirmer.";return;}
+      status.textContent="Enregistrement impossible : "+e.message;
+    });};
+    saveLabels(baseline,version);
+  }));host.appendChild(box);
+}
 function drawProFlotte(c){
   c.appendChild(mk("h3", {text:"Véhicules : gestion et planification des contrôles mensuels"}));
   c.appendChild(mk("p",{cls:"tiny",text:"L’ordre est synchronisé entre appareils et s’applique aux vues d’ensemble et aux annonces troupe."}));
+  if(PARC==="transmission")drawTabLabelSettings(c);
   orderedVehicles(data).forEach(function(v){
     var box = mk("div", {cls:"box"});
     var orderGroup=displayVehicleGroup(v), orderList=orderedVehicles(data.filter(function(x){return displayVehicleGroup(x)===orderGroup;})), orderIndex=orderList.findIndex(function(x){return x.id===v.id;});
     box.appendChild(mk("div", {cls:"row"}, [
-      mk("span",{text:"Ordre · "+orderGroup+" · "+(orderIndex+1)}),
+      mk("span",{text:"Ordre · "+tabLabel(orderGroup)+" · "+(orderIndex+1)}),
       btn("↑ Monter","b s sm",function(){moveVehicleInGroup(v.id,orderGroup,-1);}),
       btn("↓ Descendre","b s sm",function(){moveVehicleInGroup(v.id,orderGroup,1);}),
       txtInput(v.nom, "Nom", function(x){ v.nom = x; save(); }),
@@ -1438,7 +1466,7 @@ function drawProFlotte(c){
     var activeStatus = mk("div", {cls:"row"}, [tag(v.actif ? "Actif" : "Inactif", v.actif ? "t-ok" : "t-grey"), chk("Véhicule actif", v.actif !== false, function(active){ v.actif=active; save(); goPro(); })]);
     box.appendChild(activeStatus);
     var groupSelect=mk("select",{style:"background:#111;color:#fff;border:2px solid #444;border-radius:6px;padding:8px;margin-top:8px"});
-    ["PS","WS","Divers"].forEach(function(g){groupSelect.appendChild(mk("option",{value:g,text:g}));});
+    TROUPE_TABS.forEach(function(tab){groupSelect.appendChild(mk("option",{value:tab.id,text:tabLabel(tab.id)}));});
     groupSelect.value=v.onglet||"Divers";
     groupSelect.addEventListener("change",function(){v.onglet=groupSelect.value;v.categorieOrigine=groupSelect.value;var active=activeLoan(v);if(active)active.categorieOrigine=groupSelect.value;save();});
     box.appendChild(mk("label",{text:"Onglet troupe"})); box.appendChild(groupSelect);
@@ -1629,7 +1657,7 @@ function syncRedraw(){var active=document.querySelector('.page.on');if(!active)r
 function syncCall(method,arg){return fetch("/api",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({method:method,arg:arg,parc:PARC})}).then(function(r){return r.json();}).catch(function(e){throw new Error(e&&e.message||"API indisponible");});}
 function syncCheck(o){if(!o||!o.ok){var err=new Error(o&& (o.message||o.error)||'Erreur de synchronisation');err.conflict=!!(o&&o.conflict);err.payload=o;throw err;}return o;}
 function syncInit(){syncStatus('Sync : connexion…','#fbbf24');
-  syncCall('getData','').then(syncCheck).then(function(o){var remote=o.records||[],remoteIds={};remote.forEach(function(r){remoteIds[r.id]=r;});
+  syncCall('getData','').then(syncCheck).then(function(o){if(PARC==="transmission")applyTabLabels(o.tabLabels,o.tabLabelsVersion);var remote=o.records||[],remoteIds={};remote.forEach(function(r){remoteIds[r.id]=r;});
     if(remote.length){var localById={},remoteSeedIdentities={};data.forEach(function(v){localById[v.id]=v;});data=[];
       remote.forEach(function(r){syncState.versions[r.id]=Number(r.version)||0;syncKnown[r.id]=JSON.parse(JSON.stringify(r));var x={};Object.keys(r).forEach(function(k){if(['version','updatedAt','updatedBy','deleted'].indexOf(k)<0)x[k]=r[k];});var identity=vehicleIdentity(x);if(identity)remoteSeedIdentities[identity]=true;if(r.deleted){delete localById[r.id];return;}data.push(x);delete localById[r.id];});
       Object.keys(localById).forEach(function(id){var local=localById[id];
@@ -1658,7 +1686,7 @@ function syncResolve(id,p,err){return syncCall('getData','').then(syncCheck).the
     if(!useLocal){delete syncState.pending[id];syncAccept(server);}else{p.baseVersion=Number(server.version)||0;p.baseData=JSON.parse(JSON.stringify(server));p.baseDeleted=!!server.deleted;syncState.pending[id]=p;}
     syncFlush();
   }).catch(function(){syncStatus('Sync : conflit conservé en mémoire',getComputedStyle(document.body).getPropertyValue("--accent-soft").trim());});}
-function syncPoll(){if(!syncReady||!navigator.onLine)return;syncCall('getData',syncLastPoll?new Date(new Date(syncLastPoll).getTime()-60000).toISOString():'').then(syncCheck).then(function(o){syncApplyRemote(o.records||[]);var schoolChanged=Number(o.schoolVersion||0)>syncSchoolMetaVersion&&syncApplySchoolState(o.schoolState,o.schoolVersion);if(schoolChanged)syncRedraw();syncLastPoll=o.serverTime||new Date().toISOString();syncStatus(Object.keys(syncState.pending).length?'Sync : '+Object.keys(syncState.pending).length+' modification(s) en attente':'Sync : en ligne','#22c55e');syncFlush();}).catch(function(e){syncStatus('Sync : hors ligne — '+e.message,'#fbbf24');});}
+function syncPoll(){if(!syncReady||!navigator.onLine)return;syncCall('getData',syncLastPoll?new Date(new Date(syncLastPoll).getTime()-60000).toISOString():'').then(syncCheck).then(function(o){syncApplyRemote(o.records||[]);var schoolChanged=Number(o.schoolVersion||0)>syncSchoolMetaVersion&&syncApplySchoolState(o.schoolState,o.schoolVersion);var labelsChanged=false;if(PARC==="transmission"&&Number(o.tabLabelsVersion||0)>tabLabelsVersion){applyTabLabels(o.tabLabels,o.tabLabelsVersion);labelsChanged=true;}if(schoolChanged||labelsChanged)syncRedraw();syncLastPoll=o.serverTime||new Date().toISOString();syncStatus(Object.keys(syncState.pending).length?'Sync : '+Object.keys(syncState.pending).length+' modification(s) en attente':'Sync : en ligne','#22c55e');syncFlush();}).catch(function(e){syncStatus('Sync : hors ligne — '+e.message,'#fbbf24');});}
 window.addEventListener('online',function(){syncPoll();syncFlush();});window.addEventListener('focus',function(){syncPoll();syncFlush();});
 setInterval(syncPoll,12000);
 if(PARC)syncInit();
@@ -1667,6 +1695,7 @@ if(schoolState.current)$("schoolSetupHint").style.display="none";
 show("pHome");
 </script>
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
