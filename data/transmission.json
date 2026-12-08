@@ -53,6 +53,33 @@
       "updatedAt": "2026-12-08T13:18:06.600Z",
       "updatedBy": "utilisateur",
       "deleted": false
+    },
+    {
+      "id": "baseveh-v1-03-klf-ps",
+      "nom": "KLF PS",
+      "immat": "M+36988",
+      "actif": true,
+      "onglet": "PS",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 3,
+      "categorieOrigine": "PS",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:18:08.252Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
