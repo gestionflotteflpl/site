@@ -85,11 +85,12 @@
   "schoolState": {
     "current": "1/26",
     "schools": [
-      "1/26"
+      "1/26",
+      "2/26"
     ],
     "deletedSchools": []
   },
-  "schoolVersion": 1,
+  "schoolVersion": 2,
   "distributionList": [],
   "distributionVersion": 0
 }
