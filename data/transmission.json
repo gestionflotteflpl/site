@@ -281,16 +281,21 @@
         "type": "depot",
         "contact": "",
         "tel": "",
-        "retour": ""
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
       },
       "defauts": [],
       "manques": [],
       "annonces": [],
       "ordre": 11,
-      "version": 1,
-      "updatedAt": "2026-12-08T13:36:54.398Z",
+      "version": 2,
+      "updatedAt": "2026-12-08T13:36:58.813Z",
       "updatedBy": "utilisateur",
-      "deleted": false
+      "deleted": false,
+      "categorieOrigine": "Divers",
+      "emplacement": "BI",
+      "prets": []
     }
   ],
   "schoolState": {
