@@ -269,6 +269,28 @@
       "updatedAt": "2026-12-08T13:36:52.915Z",
       "updatedBy": "utilisateur",
       "deleted": true
+    },
+    {
+      "id": "mxeqtpf6xqxn",
+      "nom": "Nouveau véhicule",
+      "immat": "",
+      "actif": true,
+      "onglet": "Divers",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": ""
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 11,
+      "version": 1,
+      "updatedAt": "2026-12-08T13:36:54.398Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
