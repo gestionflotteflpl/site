@@ -161,6 +161,33 @@
       "updatedAt": "2026-12-08T13:18:31.492Z",
       "updatedBy": "utilisateur",
       "deleted": false
+    },
+    {
+      "id": "baseveh-v1-07-klf-sdis",
+      "nom": "KLF SDIS",
+      "immat": "M+36***",
+      "actif": true,
+      "onglet": "Divers",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 7,
+      "categorieOrigine": "Divers",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:18:32.961Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
