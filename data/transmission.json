@@ -107,6 +107,33 @@
       "updatedAt": "2026-12-08T13:18:09.753Z",
       "updatedBy": "utilisateur",
       "deleted": false
+    },
+    {
+      "id": "baseveh-v1-05-remorque-tuyaux-ws",
+      "nom": "Remorque à Tuyaux WS",
+      "immat": "M+231234",
+      "actif": true,
+      "onglet": "WS",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": "",
+        "dateRetour": "",
+        "retourValide": false
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 5,
+      "categorieOrigine": "WS",
+      "emplacement": "BI",
+      "prets": [],
+      "version": 1,
+      "updatedAt": "2026-12-08T13:18:13.530Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
