@@ -414,11 +414,21 @@
           "issueIds": [
             "mxizmlj6jfoo"
           ]
+        },
+        {
+          "id": "mxizsk22x6wa",
+          "ecole": "1/27",
+          "date": "2026-12-11",
+          "heure": "13:58",
+          "par": "aaa aaa",
+          "resume": "SPH — service de parc hebdomadaire non planifié",
+          "type": "SPH",
+          "issueIds": []
         }
       ],
       "ordre": 12,
-      "version": 11,
-      "updatedAt": "2026-12-11T12:54:20.205Z",
+      "version": 12,
+      "updatedAt": "2026-12-11T12:59:06.372Z",
       "updatedBy": "utilisateur",
       "deleted": false,
       "categorieOrigine": "Divers",
