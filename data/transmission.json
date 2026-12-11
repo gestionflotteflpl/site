@@ -371,7 +371,22 @@
           "sap": "",
           "commentaire": "",
           "par": "Adj Em Froidevaux",
-          "date": "2026-12-11"
+          "date": "2026-12-11",
+          "transfereVers": [
+            "1/27"
+          ]
+        },
+        {
+          "id": "mxizmlj6jfoo",
+          "ecole": "1/27",
+          "kind": "degat",
+          "desc": "Téléphone en se connecte toujours pas",
+          "page": "",
+          "sap": "",
+          "commentaire": "",
+          "par": "Adj Em Froidevaux",
+          "date": "2026-12-11",
+          "transfereVers": []
         }
       ],
       "manques": [],
@@ -387,11 +402,23 @@
           "issueIds": [
             "mxizlkwye9bi"
           ]
+        },
+        {
+          "id": "mxizmlj6gevj",
+          "ecole": "1/27",
+          "date": "2026-12-11",
+          "heure": "13:53",
+          "par": "Adj Em Froidevaux",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Dégât : Téléphone en se connecte toujours pas",
+          "type": "SPH",
+          "issueIds": [
+            "mxizmlj6jfoo"
+          ]
         }
       ],
       "ordre": 12,
-      "version": 10,
-      "updatedAt": "2026-12-11T12:53:33.678Z",
+      "version": 11,
+      "updatedAt": "2026-12-11T12:54:20.205Z",
       "updatedBy": "utilisateur",
       "deleted": false,
       "categorieOrigine": "Divers",
