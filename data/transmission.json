@@ -110,7 +110,7 @@
     },
     {
       "id": "baseveh-v1-05-remorque-tuyaux-ws",
-      "nom": "Remorque à Tuyaux WS",
+      "nom": "Duro relais",
       "immat": "M+231234",
       "actif": true,
       "onglet": "WS",
@@ -130,8 +130,8 @@
       "categorieOrigine": "WS",
       "emplacement": "BI",
       "prets": [],
-      "version": 6,
-      "updatedAt": "2026-12-08T13:36:44.710Z",
+      "version": 7,
+      "updatedAt": "2026-12-11T12:40:56.035Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
