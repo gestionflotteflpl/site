@@ -3,7 +3,7 @@
     {
       "id": "baseveh-v1-01-panther-02",
       "nom": "MBG",
-      "immat": "M+36702",
+      "immat": "M+1111",
       "actif": true,
       "onglet": "Divers",
       "ctrls": [],
@@ -22,8 +22,8 @@
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": [],
-      "version": 10,
-      "updatedAt": "2026-12-11T12:39:55.511Z",
+      "version": 11,
+      "updatedAt": "2026-12-11T12:52:45.238Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
