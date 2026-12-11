@@ -42,15 +42,64 @@
         "dateRetour": "",
         "retourValide": false
       },
-      "defauts": [],
-      "manques": [],
-      "annonces": [],
+      "defauts": [
+        {
+          "id": "mxizf9aqmbbu",
+          "ecole": "2/26",
+          "kind": "materiel",
+          "sap": "2222.2222",
+          "article": "Lampe",
+          "page": "2",
+          "commentaire": "Cassé",
+          "par": "Adj Maret",
+          "date": "2026-12-11"
+        }
+      ],
+      "manques": [
+        {
+          "id": "mxizf9aqwa80",
+          "ecole": "2/26",
+          "sap": "0000.0000",
+          "article": "Motivex",
+          "page": "2",
+          "qte": 1,
+          "commentaire": "perdu au début",
+          "par": "Adj Maret",
+          "date": "2026-12-11"
+        }
+      ],
+      "annonces": [
+        {
+          "id": "mxizf9arzqow",
+          "ecole": "2/26",
+          "date": "2026-12-11",
+          "heure": "13:48",
+          "par": "Adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Défaut matériel 2222.2222 ; Manquant 0000.0000 x1",
+          "type": "SPH",
+          "issueIds": [
+            "mxizf9aqwa80"
+          ]
+        },
+        {
+          "id": "mxizf9ar17cm",
+          "ecole": "2/26",
+          "date": "2026-12-11",
+          "heure": "13:48",
+          "par": "Adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Défaut matériel 2222.2222 ; Manquant 0000.0000 x1",
+          "type": "SPH",
+          "issueIds": [
+            "mxizf9aqmbbu"
+          ]
+        }
+      ],
       "ordre": 2,
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 8,
-      "updatedAt": "2026-12-11T12:40:07.917Z",
+      "version": 9,
+      "updatedAt": "2026-12-11T12:48:44.098Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
