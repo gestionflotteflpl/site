@@ -43,14 +43,39 @@
         "retourValide": false
       },
       "defauts": [],
-      "manques": [],
-      "annonces": [],
+      "manques": [
+        {
+          "id": "mxivv4bzeek6",
+          "ecole": "1/26",
+          "sap": "2222.2222",
+          "article": "aaaaaaaaaaaaa",
+          "page": "2",
+          "qte": 22,
+          "commentaire": "aaaaaaaaaaa",
+          "par": "adj Maret",
+          "date": "2026-12-11"
+        }
+      ],
+      "annonces": [
+        {
+          "id": "mxivv4bzfitn",
+          "ecole": "1/26",
+          "date": "2026-12-11",
+          "heure": "12:08",
+          "par": "adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Manquant 2222.2222 x22",
+          "type": "SPH",
+          "issueIds": [
+            "mxivv4bzeek6"
+          ]
+        }
+      ],
       "ordre": 2,
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 6,
-      "updatedAt": "2026-12-08T13:35:57.767Z",
+      "version": 7,
+      "updatedAt": "2026-12-11T11:09:00.897Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
