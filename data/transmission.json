@@ -326,13 +326,15 @@
     }
   ],
   "schoolState": {
-    "current": null,
-    "schools": [],
+    "current": "2/26",
+    "schools": [
+      "2/26"
+    ],
     "deletedSchools": [
       "1/26"
     ]
   },
-  "schoolVersion": 6,
+  "schoolVersion": 7,
   "distributionList": [
     {
       "id": "mxize0igib41",
