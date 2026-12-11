@@ -5,7 +5,7 @@
       "nom": "Panther 02",
       "immat": "M+36702",
       "actif": true,
-      "onglet": "WS",
+      "onglet": "PS",
       "ctrls": [],
       "lieu": {
         "type": "depot",
@@ -19,11 +19,11 @@
       "manques": [],
       "annonces": [],
       "ordre": 1,
-      "categorieOrigine": "WS",
+      "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 8,
-      "updatedAt": "2026-12-08T13:36:11.442Z",
+      "version": 9,
+      "updatedAt": "2026-12-11T14:10:43.381Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
