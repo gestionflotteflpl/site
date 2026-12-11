@@ -137,7 +137,7 @@
     },
     {
       "id": "baseveh-v1-06-panther-garage",
-      "nom": "Panther garage",
+      "nom": "MBG",
       "immat": "M+3671*",
       "actif": true,
       "onglet": "Divers",
@@ -157,8 +157,8 @@
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": [],
-      "version": 5,
-      "updatedAt": "2026-12-08T13:36:46.271Z",
+      "version": 6,
+      "updatedAt": "2026-12-11T12:41:08.201Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
