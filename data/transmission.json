@@ -56,7 +56,7 @@
     },
     {
       "id": "baseveh-v1-03-klf-ps",
-      "nom": "KLF PS",
+      "nom": "MB",
       "immat": "M+36988",
       "actif": true,
       "onglet": "PS",
@@ -76,8 +76,8 @@
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 7,
-      "updatedAt": "2026-12-08T13:36:41.703Z",
+      "version": 8,
+      "updatedAt": "2026-12-11T12:40:19.848Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
