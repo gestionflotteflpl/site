@@ -333,8 +333,16 @@
     ]
   },
   "schoolVersion": 6,
-  "distributionList": [],
-  "distributionVersion": 0,
+  "distributionList": [
+    {
+      "id": "mxize0igib41",
+      "email": "gestion.flotte.flpl@gmail.com",
+      "deleted": false,
+      "deletedAt": "",
+      "updatedAt": "2026-12-11T12:47:39.062Z"
+    }
+  ],
+  "distributionVersion": 1,
   "tabLabels": {
     "PS": "Groupe 1",
     "WS": "Groupe 2",
