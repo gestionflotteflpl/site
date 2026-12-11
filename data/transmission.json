@@ -29,7 +29,7 @@
     },
     {
       "id": "baseveh-v1-02-panther-03",
-      "nom": "Panther 03",
+      "nom": "MBG",
       "immat": "M+36703",
       "actif": true,
       "onglet": "PS",
@@ -49,8 +49,8 @@
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 7,
-      "updatedAt": "2026-12-08T13:36:40.119Z",
+      "version": 8,
+      "updatedAt": "2026-12-11T12:40:07.917Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
