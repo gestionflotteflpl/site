@@ -289,10 +289,10 @@
       "manques": [],
       "annonces": [],
       "ordre": 11,
-      "version": 2,
-      "updatedAt": "2026-12-08T13:36:58.813Z",
+      "version": 3,
+      "updatedAt": "2026-12-11T12:41:31.206Z",
       "updatedBy": "utilisateur",
-      "deleted": false,
+      "deleted": true,
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": []
