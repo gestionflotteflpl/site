@@ -86,7 +86,7 @@
       "nom": "Remorque à Tuyaux PS",
       "immat": "M+231192",
       "actif": true,
-      "onglet": "PS",
+      "onglet": "WS",
       "ctrls": [],
       "lieu": {
         "type": "depot",
@@ -100,11 +100,11 @@
       "manques": [],
       "annonces": [],
       "ordre": 4,
-      "categorieOrigine": "PS",
+      "categorieOrigine": "WS",
       "emplacement": "BI",
       "prets": [],
-      "version": 6,
-      "updatedAt": "2026-12-08T13:36:43.094Z",
+      "version": 7,
+      "updatedAt": "2026-12-11T12:40:38.054Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
