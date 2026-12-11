@@ -296,6 +296,28 @@
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": []
+    },
+    {
+      "id": "mxiz6jjl5ymt",
+      "nom": "Nouveau véhicule",
+      "immat": "",
+      "actif": true,
+      "onglet": "Divers",
+      "ctrls": [],
+      "lieu": {
+        "type": "depot",
+        "contact": "",
+        "tel": "",
+        "retour": ""
+      },
+      "defauts": [],
+      "manques": [],
+      "annonces": [],
+      "ordre": 12,
+      "version": 1,
+      "updatedAt": "2026-12-11T12:41:51.252Z",
+      "updatedBy": "utilisateur",
+      "deleted": false
     }
   ],
   "schoolState": {
