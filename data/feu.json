@@ -225,14 +225,39 @@
         "retourValide": false
       },
       "defauts": [],
-      "manques": [],
-      "annonces": [],
+      "manques": [
+        {
+          "id": "mxizp01lxwbx",
+          "ecole": "1/26",
+          "sap": "2222.2222",
+          "article": "perdu",
+          "page": "2",
+          "qte": 2,
+          "commentaire": "perdu",
+          "par": "Ajd Je ne sais pas",
+          "date": "2026-12-11"
+        }
+      ],
+      "annonces": [
+        {
+          "id": "mxizp01l8sj1",
+          "ecole": "1/26",
+          "date": "2026-12-11",
+          "heure": "13:56",
+          "par": "Ajd Je ne sais pas",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Manquant 2222.2222 x2",
+          "type": "SPH",
+          "issueIds": [
+            "mxizp01lxwbx"
+          ]
+        }
+      ],
       "ordre": 6,
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": [],
-      "version": 5,
-      "updatedAt": "2026-12-08T13:36:03.910Z",
+      "version": 6,
+      "updatedAt": "2026-12-11T12:56:13.027Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
