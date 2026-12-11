@@ -2,7 +2,7 @@
   "records": [
     {
       "id": "baseveh-v1-01-panther-02",
-      "nom": "Panther 02",
+      "nom": "MBG",
       "immat": "M+36702",
       "actif": true,
       "onglet": "Divers",
@@ -22,8 +22,8 @@
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": [],
-      "version": 9,
-      "updatedAt": "2026-12-08T13:47:04.519Z",
+      "version": 10,
+      "updatedAt": "2026-12-11T12:39:55.511Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
