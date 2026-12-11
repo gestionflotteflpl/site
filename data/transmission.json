@@ -238,10 +238,10 @@
       "categorieOrigine": "Divers",
       "emplacement": "BI",
       "prets": [],
-      "version": 3,
-      "updatedAt": "2026-12-08T13:36:50.738Z",
+      "version": 4,
+      "updatedAt": "2026-12-11T12:41:29.762Z",
       "updatedBy": "utilisateur",
-      "deleted": false
+      "deleted": true
     },
     {
       "id": "baseveh-v1-10-k-rcher",
