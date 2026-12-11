@@ -361,12 +361,37 @@
         "dateRetour": "",
         "retourValide": false
       },
-      "defauts": [],
+      "defauts": [
+        {
+          "id": "mxizlkwye9bi",
+          "ecole": "2/26",
+          "kind": "degat",
+          "desc": "Téléphone en se connecte toujours pas",
+          "page": "",
+          "sap": "",
+          "commentaire": "",
+          "par": "Adj Em Froidevaux",
+          "date": "2026-12-11"
+        }
+      ],
       "manques": [],
-      "annonces": [],
+      "annonces": [
+        {
+          "id": "mxizlkwyv7hi",
+          "ecole": "2/26",
+          "date": "2026-12-11",
+          "heure": "13:53",
+          "par": "Adj Em Froidevaux",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Dégât : Téléphone en se connecte toujours pas",
+          "type": "SPH",
+          "issueIds": [
+            "mxizlkwye9bi"
+          ]
+        }
+      ],
       "ordre": 12,
-      "version": 9,
-      "updatedAt": "2026-12-11T12:52:35.275Z",
+      "version": 10,
+      "updatedAt": "2026-12-11T12:53:33.678Z",
       "updatedBy": "utilisateur",
       "deleted": false,
       "categorieOrigine": "Divers",
