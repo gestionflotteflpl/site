@@ -402,13 +402,14 @@
   "schoolState": {
     "current": "2/26",
     "schools": [
-      "2/26"
+      "2/26",
+      "1/27"
     ],
     "deletedSchools": [
       "1/26"
     ]
   },
-  "schoolVersion": 7,
+  "schoolVersion": 8,
   "distributionList": [
     {
       "id": "mxize0igib41",
