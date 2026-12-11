@@ -94,15 +94,64 @@
         "dateRetour": "",
         "retourValide": false
       },
-      "defauts": [],
-      "manques": [],
-      "annonces": [],
+      "defauts": [
+        {
+          "id": "mxiy9rnwkfwj",
+          "ecole": "1/26",
+          "kind": "materiel",
+          "sap": "2222.2222",
+          "article": "teste matériel et vercel",
+          "page": "222",
+          "commentaire": "",
+          "par": "adj Maret",
+          "date": "2026-12-11"
+        }
+      ],
+      "manques": [
+        {
+          "id": "mxiy9rnw14rs",
+          "ecole": "1/26",
+          "sap": "3333.3333",
+          "article": "teste matériel et vercel",
+          "page": "3",
+          "qte": 3,
+          "commentaire": "",
+          "par": "adj Maret",
+          "date": "2026-12-11"
+        }
+      ],
+      "annonces": [
+        {
+          "id": "mxiy9rnw5jj8",
+          "ecole": "1/26",
+          "date": "2026-12-11",
+          "heure": "13:16",
+          "par": "adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Défaut matériel 2222.2222 ; Manquant 3333.3333 x3",
+          "type": "SPH",
+          "issueIds": [
+            "mxiy9rnw14rs"
+          ]
+        },
+        {
+          "id": "mxiy9rnwefvd",
+          "ecole": "1/26",
+          "date": "2026-12-11",
+          "heure": "13:16",
+          "par": "adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Défaut matériel 2222.2222 ; Manquant 3333.3333 x3",
+          "type": "SPH",
+          "issueIds": [
+            "mxiy9rnwkfwj"
+          ]
+        }
+      ],
       "ordre": 3,
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 6,
-      "updatedAt": "2026-12-08T13:35:59.276Z",
+      "version": 7,
+      "updatedAt": "2026-12-11T12:16:23.213Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
