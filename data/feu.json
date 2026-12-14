@@ -15,15 +15,40 @@
         "dateRetour": "",
         "retourValide": false
       },
-      "defauts": [],
+      "defauts": [
+        {
+          "id": "mxn2nc6s832p",
+          "ecole": "1/26",
+          "kind": "degat",
+          "desc": "Retro",
+          "page": "",
+          "sap": "",
+          "commentaire": "",
+          "par": "Adj Maret",
+          "date": "2026-12-14"
+        }
+      ],
       "manques": [],
-      "annonces": [],
+      "annonces": [
+        {
+          "id": "mxn2nc6swjyt",
+          "ecole": "1/26",
+          "date": "2026-12-14",
+          "heure": "10:29",
+          "par": "Adj Maret",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Dégât : Retro",
+          "type": "SPH",
+          "issueIds": [
+            "mxn2nc6s832p"
+          ]
+        }
+      ],
       "ordre": 1,
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 9,
-      "updatedAt": "2026-12-11T14:10:43.381Z",
+      "version": 10,
+      "updatedAt": "2026-12-14T09:29:58.829Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
