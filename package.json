@@ -4,7 +4,5 @@
   "private": true,
   "description": "Gestion de flotte Feu et Transmission — frontend statique et API GitHub Contents sur Vercel",
   "engines": { "node": ">=18" },
-  "dependencies": {
-    "nodemailer": "^6.9.16"
-  }
+  "dependencies": {}
 }
