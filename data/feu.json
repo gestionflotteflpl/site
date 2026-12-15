@@ -26,9 +26,32 @@
           "commentaire": "",
           "par": "Adj Maret",
           "date": "2026-12-14"
+        },
+        {
+          "id": "mxohjnyaa42u",
+          "ecole": "1/26",
+          "kind": "materiel",
+          "sap": "2222.2222",
+          "article": "222",
+          "page": "ss",
+          "commentaire": "22",
+          "par": "ads sss",
+          "date": "2026-12-15"
         }
       ],
-      "manques": [],
+      "manques": [
+        {
+          "id": "mxohjnybmk7s",
+          "ecole": "1/26",
+          "sap": "2222.2222",
+          "article": "2222",
+          "page": "2",
+          "qte": 2,
+          "commentaire": "222",
+          "par": "ads sss",
+          "date": "2026-12-15"
+        }
+      ],
       "annonces": [
         {
           "id": "mxn2nc6swjyt",
@@ -41,14 +64,27 @@
           "issueIds": [
             "mxn2nc6s832p"
           ]
+        },
+        {
+          "id": "mxohjnyby3au",
+          "ecole": "1/26",
+          "date": "2026-12-15",
+          "heure": "10:14",
+          "par": "ads sss",
+          "resume": "SPH — service de parc hebdomadaire non planifié ; Défaut matériel 2222.2222 ; Manquant 2222.2222 x2",
+          "type": "SPH",
+          "issueIds": [
+            "mxohjnyaa42u",
+            "mxohjnybmk7s"
+          ]
         }
       ],
       "ordre": 1,
       "categorieOrigine": "PS",
       "emplacement": "BI",
       "prets": [],
-      "version": 10,
-      "updatedAt": "2026-12-14T09:29:58.829Z",
+      "version": 11,
+      "updatedAt": "2026-12-15T09:15:01.715Z",
       "updatedBy": "utilisateur",
       "deleted": false
     },
