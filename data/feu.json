@@ -414,6 +414,11 @@
     "deletedSchools": []
   },
   "schoolVersion": 2,
-  "distributionList": [],
-  "distributionVersion": 0
+  "feuTabLabels": {
+    "PS": "PS",
+    "WS": "WS",
+    "Divers": "Divers",
+    "G4": "Inactifs"
+  },
+  "feuTabLabelsVersion": 1
 }
